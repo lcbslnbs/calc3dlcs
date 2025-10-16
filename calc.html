@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Preço 3D</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #000000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Calculadora de Preço 3D</h2>
+    
+    <p>Custo do Filamento: <strong>R$ 130 / kg</strong></p>
+
+   <label for="peso">Peso do projeto (g) :</label>
+    <input type="number" id="peso" placeholder="Ex: 300">
+   
+   <label for="tempo">Tempo de Máquina (h):</label>
+<input type="number" id="tempo" placeholder="Ex: 1.5" step="0.01">
+
+    <label for="maoobra">Mão de obra (% do custo):</label>
+    <input type="number" id="maoobra" placeholder="Ex: 20">
+
+    <button onclick="calcular()">Calcular Preço</button>
+
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      const filamento = 0.13;        // R$ por g, fixo
+      const depreciacaoPorHora = 1.50; // R$/h, fixo
+
+      const tempo = parseFloat(document.getElementById("tempo").value) || 0;
+      const maoobraPercent = parseFloat(document.getElementById("maoobra").value) || 0;
+      const peso = parseFloat(document.getElementById("peso").value) || 0;
+
+    
+      // Calculo do custo do filamento por projeto
+      const custoFilProj = filamento * peso
+     
+      // Cálculo do custo da máquina (depreciação)
+      const custoDepreciacao = tempo * depreciacaoPorHora;
+
+
+      // Custo Quase Final
+      const custoquasefinal = custoFilProj + custoDepreciacao
+      
+      // Preço final
+      
+     const final = custoquasefinal + (maoobraPercent / 100) * custoquasefinal;      
+      
+
+      document.getElementById("resultado").innerText = 
+        "Preço final aproximado: R$ " + final
+    }
+  </script>
+</body>
+</html>
